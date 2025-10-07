@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Goat Tracker - Goat Data</title>
+  <link rel="icon" href="images/favicon3.png" type="image/x-icon">
+  <link rel="stylesheet" href="css/goat-data.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <style>
+    .parent-link {
+      color: #3490dc;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .parent-link:hover {
+      color: #2779bd;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="main-content">
+    <nav class="navbar">
+      <a href="/" class="logo-link">
+        <div class="logo">
+          <img src="images/navbar-logo2.png" alt="Goat Logo" class="navbar-logo" />
+          <span class="site-name">GTS-Website</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#">Logout</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="navbar-gap"></div>
+
+  <div class="main-content">
+    <div class="dashboard-card">
+      
+      <!-- Back Button -->
+      <div class="back-button-container">
+        <button class="back-button" onclick="history.back()">
+          <img src="icons/back-icon.png" alt="Back">
+        </button>
+      </div>
+
+      <!-- Dropdown to select different goats -->
+      <label for="goatDropdown">Select Goat:</label>
+      <select id="goatDropdown" onchange="changeGoat(this.value)">
+          <option value="G001" selected>Sample Goat 1 (G001)</option>
+          <option value="G002">Sample Goat 2 (G002)</option>
+          <option value="G003">Sample Goat 3 (G003)</option>
+      </select>
+
+      <div class="top-section">
+        <div class="goat-picture">
+          <img id="goatPhoto" src="images/bela.jpg" alt="Goat Profile Picture"/>
+        </div>
+
+        <div class="goat-info">
+          <p><strong>Name:</strong> <span id="goatName">Bella</span></p>
+          <p><strong>Breed:</strong> <span id="goatBreed">Anglo-Nubian</span></p>
+          <p><strong>Gender:</strong> <span id="goatGender">Female</span></p>
+          <p><strong>Age:</strong> <span id="goatAge">2 years</span></p>
+          <p><strong>Date Registered:</strong> <span id="goatDateRegistered">2023-01-15</span></p>
+          <p><strong>Health Notes:</strong> <span id="goatHealthNotes">Healthy, up to date on vaccinations</span></p>
+          
+          <p>
+            <strong>Lineage:</strong>
+            <span id="goatLineage">
+              Mother:
+              <a href="#" class="parent-link">
+                Daisy (G100)
+              </a>
+              |
+              Father:
+              <a href="#" class="parent-link">
+                Max (G200)
+              </a>
+            </span>
+          </p>
+
+        </div>
+      </div>
+     
+
+      <!-- Graphs grid -->
+      <div class="graphs-grid">
+        <div class="graph-card"><canvas id="weightChart"></canvas></div>
+        <div class="graph-card"><canvas id="heightChart"></canvas></div>
+        <div class="graph-card"><canvas id="vaccineChart"></canvas></div>
+        <div class="graph-card"><canvas id="milkChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pass goat data to JavaScript -->
+  <script>
+    // Initial goat data
+    window.currentGoatData = {
+      name: 'Sample Goat',
+      breed: 'Boer',
+      gender: 'female',
+      age: '2 years',
+      tagId: 'G001'
+    };
+    
+    // Function to change goat when dropdown changes
+    function changeGoat(tagId) {
+      window.location.href = '/goats/' + tagId;
+    }
+
+    // Sample data for charts
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+    
+    // Weight Chart
+    new Chart(document.getElementById('weightChart'), {
+      type: 'line',
+      data: {
+        labels: months,
+        datasets: [{
+          label: 'Weight (kg)',
+          data: [25, 28, 32, 35, 38, 40],
+          borderColor: '#3490dc',
+          backgroundColor: 'rgba(52, 144, 220, 0.1)',
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Weight Over Time'
+          }
+        }
+      }
+    });
+
+    // Height Chart
+    new Chart(document.getElementById('heightChart'), {
+      type: 'line',
+      data: {
+        labels: months,
+        datasets: [{
+          label: 'Height (cm)',
+          data: [45, 48, 52, 55, 58, 60],
+          borderColor: '#38c172',
+          backgroundColor: 'rgba(56, 193, 114, 0.1)',
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Height Over Time'
+          }
+        }
+      }
+    });
+
+    // Vaccine Chart - Timeline showing when vaccines were administered
+    new Chart(document.getElementById('vaccineChart'), {
+      type: 'line',
+      data: {
+        labels: ['Jan 15', 'Feb 20', 'Mar 10', 'Apr 5', 'May 15', 'Jun 1'],
+        datasets: [
+          {
+            label: 'Tetanus',
+            data: [1, null, null, null, null, null],
+            borderColor: '#e74c3c',
+            backgroundColor: '#e74c3c',
+            pointStyle: 'circle',
+            pointRadius: 8,
+            pointHoverRadius: 10,
+            showLine: false
+          },
+          {
+            label: 'CDT',
+            data: [null, 1, null, null, null, null],
+            borderColor: '#f1c40f',
+            backgroundColor: '#f1c40f',
+            pointStyle: 'circle',
+            pointRadius: 8,
+            pointHoverRadius: 10,
+            showLine: false
+          },
+          {
+            label: 'Rabies',
+            data: [null, null, 1, null, null, null],
+            borderColor: '#3498db',
+            backgroundColor: '#3498db',
+            pointStyle: 'circle',
+            pointRadius: 8,
+            pointHoverRadius: 10,
+            showLine: false
+          },
+          {
+            label: 'Deworming',
+            data: [null, null, null, 1, null, 1],
+            borderColor: '#2ecc71',
+            backgroundColor: '#2ecc71',
+            pointStyle: 'circle',
+            pointRadius: 8,
+            pointHoverRadius: 10,
+            showLine: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Vaccination Timeline'
+          },
+          legend: {
+            display: true,
+            position: 'bottom',
+            labels: {
+              usePointStyle: true,
+              padding: 15,
+              font: {
+                size: 12
+              }
+            }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return context.dataset.label + ' - Administered on ' + context.label;
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            display: false,
+            min: 0,
+            max: 2
+          },
+          x: {
+            grid: {
+              display: true
+            }
+          }
+        }
+      }
+    });
+
+    // Milk Production Chart
+    new Chart(document.getElementById('milkChart'), {
+      type: 'line',
+      data: {
+        labels: months,
+        datasets: [{
+          label: 'Milk Production (L)',
+          data: [2.5, 2.8, 3.2, 3.5, 3.3, 3.0],
+          borderColor: '#f6993f',
+          backgroundColor: 'rgba(246, 153, 63, 0.1)',
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Milk Production Over Time'
+          }
+        }
+      }
+    });
+  </script>
+  <script src="resources/js/goat-data.js"></script>
+
+</body>
+</html>

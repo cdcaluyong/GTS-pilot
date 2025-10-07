@@ -1,0 +1,397 @@
+/* ===== CSS VARIABLES ===== */
+:root {
+  --primary-color: #1664a6;
+  --primary-hover: #155d8e;
+  --primary-active: #0f4a75;
+  --text-color: #333;
+  --text-light: #444;
+  --text-muted: #555;
+  --text-gray: #666;
+  --background-light: #f7f9fc;
+  --background-card: #fafafa;
+  --background-white: #fff;
+  --border-light: #e5e5e5;
+  --shadow-light: 0 2px 8px rgba(0,0,0,0.1);
+  --shadow-medium: 0 4px 12px rgba(0,0,0,0.15);
+  --shadow-heavy: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f4f6f9, #e1e5f2);
+  color: var(--text-color);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 14px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-link {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo img.navbar-logo {
+  height: 36px;
+  width: auto;
+}
+
+.site-name {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.nav-links a:hover {
+  color: #ffdf91;
+  transform: translateY(-2px);
+}
+
+/* ===== FARM HEADER ===== */
+.farm-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: #fafafa;
+  padding: 30px;
+  border-radius: 16px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow-medium);
+  position: relative;
+}
+
+.farm-image img {
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  border: 4px solid var(--primary-color);
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.farm-image img:hover {
+  transform: scale(1.05);
+}
+
+.farm-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+}
+
+.farm-info h1 {
+  margin-bottom: 8px;
+  color: var(--primary-color);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.farm-info p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+.detail-label {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.detail-value {
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+/* ===== FARM STATS ===== */
+.farm-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 35px 25px;
+}
+
+.stat-box {
+  background: var(--primary-color);
+  color: white;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: var(--shadow-medium);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+.stat-box i {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.stat-box h2 {
+  font-size: 2.4rem;
+  margin-bottom: 5px;
+}
+
+.stat-box p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* ===== FARMERS LIST ===== */
+.farmers-list {
+  margin: 25px;
+}
+
+.farmers-list h2 {
+  margin-bottom: 22px;
+  color: var(--primary-color);
+  font-size: 26px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--border-light);
+  padding-bottom: 6px;
+  text-align: center;
+}
+
+.farmers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* ===== FARMER CARD ===== */
+.farmer-card {
+  background: var(--background-card);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: var(--shadow-medium);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.farmer-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid var(--primary-color);
+}
+
+.farmer-card h3 {
+  margin-bottom: 8px;
+  color: var(--primary-color);
+}
+
+.farmer-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 16px;
+  background: var(--primary-color);
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #0e4773;
+}
+
+.button-container {
+  display: flex;
+  justify-content: flex-end; /* pushes button to the right edge */
+  margin-top: -10px; /* optional: move it upward a bit */
+}
+
+.btn-action {
+  display: flex;
+ margin: 0;
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+}
+
+.btn-action:hover {
+  background-color: var(--primary-active);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-heavy);
+}
+
+/* ===== BACK BUTTON ===== */
+.back-button-container {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content:space-between;
+}
+
+.back-button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  box-shadow: var(--shadow-medium);
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: var(--primary-active);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-heavy);
+}
+
+.back-button i {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.back-button-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  display: inline-block;
+}
+
+/* ===== FARM ACTION ===== */
+.farm-action {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* ===== BACKGROUND CARD ===== */
+.background-card {
+  background-color: #f9f9f9;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin: 20px;
+  margin-top: 10px;
+}
+
+/* ===== CHARTS SECTION ===== */
+.charts-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.chart-box {
+  flex: 1 1 400px;
+  background: var(--background-white);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-medium);
+  position: relative;
+}
+
+.chart-box canvas {
+  width: 100% !important;
+  height: 300px !important;
+}
+
+/* ===== RESPONSIVENESS ===== */
+@media (max-width: 768px) {
+  .farm-header {
+    flex-direction: column;
+    text-align: center;
+    height: auto;
+    padding: 25px;
+  }
+
+  .farm-banner {
+    width: 100%;
+    height: auto;
+  }
+
+  .farm-info {
+    align-items: center;
+  }
+
+  .navbar {
+    padding: 10px 15px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .farm-stats {
+    margin: 20px 15px;
+  }
+
+  .farmers-list {
+    margin: 15px;
+  }
+
+  .background-card {
+    margin: 15px;
+    padding: 20px;
+  }
+
+  .btn {
+    max-width: 100%;
+  }
+}

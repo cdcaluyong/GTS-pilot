@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon3.png" type="image/x-icon">
+    <title>Goat Tracker - Goat List</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="main-content">
+    <nav class="navbar">
+      <a href="/" class="logo-link">
+  <div class="logo">
+    <img src="images/navbar-logo2.png" alt="Goat Logo" class="navbar-logo" />
+    <span class="site-name">GTS-Website</span>
+  </div>
+</a>
+      <div class="nav-links">
+        <a href="#">Logout</a>
+      </div>
+    </nav>
+  </div>
+
+
+    <div class="table-container">
+        <h1 class="page-title">Goat List</h1>
+<div class="back-button-container">
+   <button class="back-button" onclick="history.back()">
+        <img src="icons/back-icon.png" alt="Back" class="back-button-icon">
+    </button>
+</div>
+
+             <table class="goat-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Breed</th>
+                    <th>Actions</th> <!-- For "View Details" button -->
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Goat data will be populated here dynamically -->
+                <tr>
+                    <td>Bella</td>
+                    <td>1</td>
+                    <td>Female</td>
+                    <td>Anglo-Nubian</td>
+                    <td>
+                        <a href="goat-data.html">
+                            <button class="view-details-btn" title="View Details">
+                                <i class="eye-icon">&#x1F50D;</i> View Details
+                            </button>
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Sample Goat 2</td>
+                    <td>2</td>
+                    <td>Male</td>
+                    <td>Anglo-Nubian</td>
+                    <td>
+                        <a href="#">
+                            <button class="view-details-btn" title="View Details">
+                                <i class="eye-icon">&#x1F50D;</i> View Details
+                            </button>
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Sample Goat 3</td>
+                    <td>1</td>
+                    <td>Female</td>
+                    <td>Anglo-Nubian</td>
+                    <td>
+                        <a href="goat-data.html">
+                            <button class="view-details-btn" title="View Details">
+                                <i class="eye-icon">&#x1F50D;</i> View Details
+                            </button>
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

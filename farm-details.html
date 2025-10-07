@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Details - Sample Farm</title>
+  <link rel="stylesheet" href="css/farm-details.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/favicon3.png" type="image/x-icon">
+</head>
+<body>
+
+  <!-- ✅ NAVBAR -->
+  <div id="main-content">
+    <nav class="navbar">
+      <a href="/" class="logo-link">
+        <div class="logo">
+          <img src="images/navbar-logo2.png" alt="Goat Logo" class="navbar-logo" />
+          <span class="site-name">GTS-Website</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#">Logout</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="background-card">
+    <!-- ✅ Back Button -->
+    <div class="back-button-container">
+  <!-- Back button (left) -->
+  <a href="farms.html" class="back-button">
+    <img src="icons/back-icon.png" alt="Back">
+  </a>
+
+  <!-- View Goat List button (right) -->
+  <a href="goat-list.html" class="btn-action">
+    View Goat List
+  </a>
+</div>
+
+
+    <!-- ✅ FARM HEADER -->
+    <section class="farm-header">
+      <div class="farm-image">
+        <img src="images/sample-pic.jpg" 
+            alt="Sample Farm" 
+            class="farm-banner" />
+      </div>
+      <div class="farm-info">
+        <h1 class="detail-label">Sample Farm 1</h1>
+        <p><span class="detail-label">Location: </span> <span class="detail-value">Zamboanguita</span></p>
+        <p><span class="detail-label">Farm Owner: </span> <span class="detail-value">Ernesto Junior</span></p>
+        <p><span class="detail-label">Contact Number:</span> <span class="detail-value"> 09123456789</span></p>
+      </div>
+
+      <!-- ✅ BUTTON BELOW FARM INFO -->
+    </section>
+
+    <!-- ✅ FARM STATS -->
+    <section class="farm-stats">
+      <div class="stat-box">
+        <i class="fas fa-user"></i>
+        <h2>3</h2>
+        <p>Herders</p>
+      </div>
+      <div class="stat-box">
+        <i class="fas fa-goat"></i>
+        <h2>10</h2>
+        <p>Goats</p>
+      </div>
+      <div class="stat-box">
+        <i class="fas fa-map"></i>
+        <h2>N/A Hectares</h2>
+        <p>Farm Area</p>
+      </div>
+    </section>
+
+    <!-- ✅ Herders LIST -->
+    <section class="farmers-list">
+      <h2>Herders in this Farm</h2>
+      <div class="farmers-grid">
+        <!-- Sample Herder Card 1 -->
+        <div class="farmer-card">
+          <img src="images/profile-image.png" 
+              alt="Herder 1" />
+          <h3>Sample Herder 1</h3>
+          <p><b>Contact:</b> 0912345568</p>
+          <p><b>Barangay:</b>Basac</p>
+          <p><b>Goats:</b>4</p>
+          <a href="herder-details.html?id=1" class="btn">View Details</a>
+        </div>
+
+        <!-- Sample Herder Card 2 -->
+        <div class="farmer-card">
+          <img src="images/profile-image.png" 
+              alt="Herder 2" />
+          <h3>Sample Herder 2</h3>
+          <p><b>Contact:</b> N/A</p>
+          <p><b>Barangay:</b> N/A</p>
+          <p><b>Goats:</b>N/A</p>
+          <a href="herder-details.html?id=2" class="btn">View Details</a>
+        </div>
+
+        <!-- Sample Herder Card 3 -->
+        <div class="farmer-card">
+          <img src="images/profile-image.png" 
+              alt="Herder 3" />
+          <h3>Sample Herder 3</h3>
+          <p><b>Contact:</b> N/A</p>
+          <p><b>Barangay:</b> N/A</p>
+          <p><b>Goats:</b>N/A</p>
+          <a href="herder-details.html?id=3" class="btn">View Details</a>
+        </div>
+
+        <!-- If no herders, uncomment this:
+        <p class="text-muted">No herders available for this farm.</p>
+        -->
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>

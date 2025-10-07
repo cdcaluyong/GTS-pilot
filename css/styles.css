@@ -1,0 +1,217 @@
+/* General Page Styling */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%; /* Ensure full width */
+    font-family: 'Poppins', sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+/* Main Header */
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #1664a6;
+  color: white;
+  padding: 8px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+  background-color: #1664a6;
+  color: white;
+  padding: 14px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-link{
+  text-decoration: none;
+  display: inline-block;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo img.navbar-logo {
+  height: 36px; /* Reduced logo size */
+  width: auto;
+}
+
+.site-name {
+  font-size: 1.3rem; /* Adjusted font size */
+  font-weight: 600;
+  color: white;
+}
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.nav-links a:hover {
+  color: #ffdf91;
+  transform: translateY(-2px);
+}
+
+/* Title Styling */
+.page-title {
+    text-align: center;
+    color: #1664a6;
+    font-size: 2rem;    
+    margin-bottom: 30px;
+}
+
+/* Table Container Styling */
+.table-container {
+    max-width: 1000px;
+    margin: 30px auto 0;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow-x: auto;
+    position: relative;
+    height: auto;
+    min-height: 300px;
+    overflow-y: visible; /* This allows vertical scrolling if the table exceeds the height */
+}
+
+/* Table Styling */
+.goat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    table-layout: fixed;
+}
+
+/* Header Styling */
+.goat-table th {
+    background-color: #1664a6;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    width: 20%;
+    box-sizing: border-box;
+}
+
+/* Row Styling */
+.goat-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.goat-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    width: 20%;
+    word-wrap: break-word;
+}
+
+/* View Details Button Styling */
+.view-details-btn {
+    display: inline-block;
+    background-color: #1664a6;
+    color: #fff;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.view-details-btn:hover{ 
+  background-color: #0f4a7f; 
+  transform: scale(1.05); 
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); 
+}
+
+.eye-icon {
+    margin-right: 8px;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .goat-table {
+        font-size: 14px;
+    }
+
+    .view-details-btn {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+/* Back Button Styling */
+.back-button-container {
+  display: flex;
+  justify-content: flex-start; /* Align the button to the left */
+  position: absolute; /* Position it within the table container */
+  top: 0; /* Align it to the top of the table container */
+  left: 0; /* Align it to the left edge of the table container */
+  padding: 10px; /* Optional padding for spacing */
+  z-index: 1; /* Ensure it stays on top */
+}
+
+.back-button {
+  background-color: #1664a6;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #0f4a7f;
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.back-button i {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.back-button-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  display: inline-block;
+}
+
+
+
+
+

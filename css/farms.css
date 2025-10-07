@@ -1,0 +1,175 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f8f9fb;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+}
+
+/* ✅ Navbar */
+.navbar {
+  background: linear-gradient(135deg, #1664a6, #0f4a7f); /* Gradient background */
+  color: white;
+  padding: 14px 30px; /* Adjusted padding */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Shadow for depth */
+}
+
+.logo-link{
+  text-decoration: none;
+  display: inline-block;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo img.navbar-logo {
+  height: 36px; /* Reduced logo size */
+  width: auto;
+}
+
+.site-name {
+  font-size: 1.3rem; /* Adjusted font size */
+  font-weight: 600;
+  color: white;
+}
+
+
+.nav-links {
+  display: flex;
+  gap: 30px; /* Increased space between links */
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: rgba(255, 223, 145, 0.2); /* Light background effect on hover */
+  color: #ffdf91; /* Text color on hover */
+}
+
+.nav-links a i {
+  margin-right: 8px; /* Space between icon and text */
+  font-size: 18px;
+}
+
+/* =========================
+   FARMS SECTION STYLING
+========================= */
+.main-content {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.farms-container {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #1664a6;
+  font-weight: 700;
+  text-align: center;
+}
+
+.farms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Responsive grid */
+  gap: 30px; /* Increased gap for better spacing */
+}
+
+/* ✅ Farm Card */
+.farm-card {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  padding: 16px; /* Padding inside cards */
+  text-align: center; /* Center text */
+}
+
+.farm-card:hover {
+  transform: translateY(-6px); /* Slight lift effect */
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15); /* Enhanced shadow effect */
+}
+
+.farm-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 180px;
+}
+
+.farm-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.farm-card:hover .farm-img-wrapper img {
+  transform: scale(1.05); /* Subtle zoom effect */
+}
+
+.farm-info {
+  padding: 16px;
+}
+
+.farm-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1664a6;
+  margin-bottom: 8px;
+}
+
+.farm-detail {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.farm-info i {
+  margin-right: 8px;
+  font-size: 18px; /* Adjust icon size */
+}
+
+/* View Details Button */
+.farm-info .view-details {
+  background-color: #1664a6;
+  color: white;
+  padding: 8px 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+}
+
+.farm-info .view-details:hover {
+  background-color: #0f4a7f; /* Darker background on hover */
+}
+

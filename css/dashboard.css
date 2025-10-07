@@ -1,0 +1,784 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;900&display=swap');
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  background-color: #1664a6;
+  color: #333;
+  line-height: 1.6;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* LOGIN */
+.login-box {
+  background: white;
+  max-width: 900px;
+  width: 100%;
+  min-height: 500px;
+  border-radius: 4px;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  align-items: stretch;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  z-index: 10001; /* ✅ ensures box sits above overlay */
+}
+
+.login-image {
+  width: 50%;
+}
+.login-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.login-form {
+  width: 50%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: white;
+  box-sizing: border-box;
+}
+
+.login-form h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.form-control {
+  width: 100%;
+  padding: 14px 20px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.name-fields {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.name-fields .form-control {
+  width: 50%;
+  margin-bottom: 0;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.forgot-link {
+  text-decoration: none;
+  color: #129ab5;
+}
+.forgot-link:hover {
+  color: #186a9d;
+}
+
+.btn-login {
+  width: 100%;
+  background-color: #129ab5;
+  color: white;
+  border: none;
+  font-weight: 600;
+  padding: 12px;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+  font-size: 1rem;
+  border-radius: 4px;
+}
+.btn-login:hover {
+  background-color: #186a9d;
+}
+
+.third-party-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 4px;
+  background-color: white;
+  color: #444;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+.third-party-btn:hover {
+  background-color: #f1f1f1;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #999;
+  font-size: 0.8rem;
+  margin: 1rem 0;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #ccc;
+}
+.divider::before {
+  margin-right: 10px;
+}
+.divider::after {
+  margin-left: 10px;
+}
+
+.toggle-text {
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 1rem;
+  color: #555;
+}
+.toggle-link {
+  text-decoration: underline;
+  color: #129ab5;
+  cursor: pointer;
+  margin-left: 5px;
+  position: relative;
+  z-index: 1100;
+}
+.toggle-link:hover {
+  color: #186a9d;
+}
+.register-toggle-text {
+  font-size: 0.50rem;
+  color: #555;
+  margin: 5px 0 10px;
+  text-align: left;
+  margin-top: -6px;
+  margin-bottom: 8px;
+}
+
+.register-toggle-link {
+  text-decoration: underline;
+  color: #129ab5;
+  cursor: pointer;
+  margin-left: 3px;
+}
+
+.register-toggle-link:hover {
+  color: #186a9d;
+}
+
+/* ✅ FIX close button issue */
+.btn-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: #555;
+  cursor: pointer;
+  z-index: 10002; /* higher than box */
+  pointer-events: auto;
+}
+.btn-close:hover {
+  color: red;
+}
+
+.login-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 10000; /* sits below box */
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+}
+
+/* REGISTER */
+.register-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1050;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.register-box {
+  background: white;
+  max-width: 900px;
+  width: 100%;
+  min-height: 500px;
+  border-radius: 4px;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  align-items: stretch;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.register-image {
+  width: 50%;
+}
+.register-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.register-form {
+  width: 50%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: white;
+  overflow-y: auto;
+  position: relative;
+  box-sizing: border-box;
+}
+.register-form .form-control {
+  margin-bottom: 12px;
+}
+.register-form h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.name-row {
+  display: flex;
+  gap: 10px;
+}
+.name-row .form-control {
+  flex: 1;
+}
+
+.btn-register {
+  width: 100%;
+  background-color: #129ab5;
+  color: white;
+  border: none;
+  font-weight: 600;
+  padding: 12px;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+  font-size: 1rem;
+  border-radius: 4px;
+}
+.btn-register:hover {
+  background-color: #186a9d;
+}
+.toggle-register {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.85rem;
+  text-align: left;     /* align with input field */
+  cursor: pointer;
+  color: #129ab5;
+  transition: color 0.2s ease;
+}
+
+.toggle-register:hover {
+  color: #186a9d;         /* darker shade on hover */
+  text-decoration: underline;
+}
+.register-box {
+  animation: fadeIn 0.25s ease-out;
+}
+
+/* Small fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* NAVBAR */
+.navbar {
+  background-color: #1664a6;
+  color: white;
+  padding: 14px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-link {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo img.navbar-logo {
+  height: 36px;
+  width: auto;
+}
+
+.site-name {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.nav-links a:hover {
+  color: #ffdf91;
+  transform: translateY(-2px);
+}
+
+/* DASHBOARD */
+/* Top Section Styling */
+.top-section-banner {
+  width: 100%;
+  min-height: 100vh; /* Full viewport height */
+  display: flex;
+  align-items: flex-start; /* Align content to the top */
+  justify-content: space-between; /* Distribute content evenly */
+  position: relative;
+  background: #ffffff;
+  padding: 40px; /* Padding for space around */
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Banner Text Section */
+.banner-text {
+  z-index: 2;
+  color: #1664a6;
+  flex: 1; /* Allow the text section to take available space */
+  padding: 0 40px;
+  max-width: 50%; /* Control the width */
+  margin-top: 10px; /* Remove unnecessary space */
+  margin-right: 50px;
+  margin-left: -22px;
+
+}
+
+.banner-text h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 8rem; /* Font size adjustment */
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1.05;
+  color: #1664a6;
+  margin-bottom: 20px;
+  margin-top: 0;
+}
+
+/* Subtitle Styling */
+.subtitle {
+  font-family: 'Fasthand', cursive;
+  font-size: 1.5rem;
+  color: #1664a6;
+  margin-top: 0;
+  margin-bottom: 10px;
+  letter-spacing: 1.5px;
+}
+
+/* Goat Info Card Styling */
+.top-producer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
+  max-width: 480px; /* Adjusted width */
+  margin: 0 0 20px 10px;
+  text-align: center;
+  width: 100%;
+  flex-grow: 1; /* Allow the card to grow and fit the available space */
+  transform: translateX(-20px);
+}
+
+/* Image Section in Goat Info Card */
+.top-producer-image-container {
+  width: 100%;
+  height: 250px;
+  background-color: #f1f1f1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.top-producer-image-container img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Goat Info */
+.goat-info-card {
+  font-family: Arial, sans-serif;
+  width: 100%;
+}
+
+.goat-info-card h3 {
+  font-size: 1.5em;
+  color: #1664a6;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.goat-info-card p {
+  font-size: 1.1em;
+  margin: 8px 0;
+  color: #1664a6;
+}
+
+.goat-info-card span {
+  font-weight: bold;
+  color: #1664a6;
+}
+
+/* Add vertical line between label and value */
+.details-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.details-row .label {
+  font-weight: bold;
+  flex-basis: 40%;         /* keeps labels aligned */
+  text-align: right;
+  padding-right: 12px;     /* spacing before the line */
+}
+
+.details-row .value {
+  flex-grow: 1;
+  border-left: 2px solid #1664a6;  /* vertical line */
+  padding-left: 12px;              /* space after line */
+  text-align: left;
+  font-size: large  ;
+}
+
+.details-container {
+  display: flex;
+  width: 100%;
+  margin-top: 15px;
+  max-width: 80%;    /* ✅ shrink the block width */
+  margin-left: 20%; /* ✅ center horizontally */
+  margin-right: auto;
+}
+
+.details-labels {
+  flex: 40%;
+  font-weight: bold;
+  text-align: right;
+  padding-right: 10px;
+  border-right: 2px solid #1664a6; /* Single vertical line */
+  white-space: nowrap;
+}
+
+.details-values {
+  flex: 60%;
+  padding-left: 15px;
+  text-align: left;
+  color: #1664a6;
+  font-weight: 500;
+  font-size:large
+}
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .login-box,
+  .register-box {
+    flex-direction: column;
+    width: 95%;
+    border-radius: 0;
+  }
+
+  .login-image,
+  .register-image {
+    display: none;
+  }
+
+  .login-form,
+  .register-form {
+    width: 100%;
+    padding: 1.5rem;
+  }
+
+  .name-fields,
+  .name-row {
+    flex-direction: column;
+  }
+
+  .name-fields .form-control,
+  .name-row .form-control {
+    width: 100%;
+  }
+
+  .banner-text {
+    max-width: 100%;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .banner-image {
+    display: none;
+  }
+
+  .stats-cards {
+    flex-direction: column;
+  }
+}
+
+/* FIXED MAIN */
+#main-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Toast */
+/* ✅ Toast container (top right corner) */
+#toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ✅ Toast base */
+.toast {
+  padding: 12px 18px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 220px;
+  max-width: 320px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  opacity: 0;
+  transform: translateX(100%);
+  animation: slideIn 0.4s forwards, fadeOut 0.4s 3.6s forwards;
+}
+
+/* ✅ Success toast */
+.toast-success {
+  background-color: #28a745; /* green */
+}
+
+/* ✅ Error toast */
+.toast-error {
+  background-color: #dc3545; /* red */
+}
+
+/* ✅ Animations */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(100%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(100%); }
+}
+
+/* Register Eye Icon */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px; /* space for icon */
+}
+
+.password-wrapper .toggle-password {
+  position: absolute;
+  right: 10px;
+  width: 18px;  /* smaller size */
+  height: 18px; /* smaller size */
+  top: 50%;
+  transform: translateY(-75%);
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.password-wrapper .toggle-password:hover {
+  opacity: 1;
+}
+
+/* Login Eye Icon */
+.login-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-password-wrapper input {
+    width: 100%;
+    padding-right: 40px; /* space for the eye icon */
+}
+
+.login-password-wrapper img {
+    position: absolute;
+    right: 10px;
+    width: 18px;  /* icon size */
+    height: 18px; /* icon size */
+    top: 50%;
+    transform: translateY(-75%);
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+/* About Us Section */
+.about-us {
+  display: flex;
+  justify-content: space-between;
+  padding: 40px;
+  background: linear-gradient(to bottom right, #1664a6, #ffffff); /* Gradient background */
+  gap: 40px;
+}
+
+/* Content Wrapper */
+.about-us-content {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: wrap; /* Makes the layout responsive */
+}
+
+/* Stats Cards */
+.stats-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+  max-width: 400px; /* Limit the width for better control */
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card h2 {
+  font-size: 30px;
+  color: #1664a6;
+  margin: 10px 0;
+}
+
+.card p {
+  font-size: 22px;
+  color: #1664a6;
+}
+
+/* About Text */
+.about-text {
+  flex: 1;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  margin-left: 20px;
+}
+
+.about-text h2 {
+  font-size: 32px;
+  color: #1664a6;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  font-size: 18px;
+  color: #555;
+  margin: 0 auto;
+  text-align: justify;
+  text-justify: inter-word;
+  width: 700px;
+  margin-bottom: 20px;
+}
+
+/* Button Styling */
+.view-farms-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #1664a6;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.view-farms-btn:hover {
+  background-color: #0d5a7a;
+  transform: translateY(-2px); /* Slightly lift the button on hover */
+}
+
+.view-farms-btn:active {
+  transform: translateY(2px); /* Push down when clicked */
+}
